@@ -34,6 +34,17 @@ test('validateFixtureFile rejects duplicate ids', () => {
   );
 });
 
+test('validateFixtureFile rejects blank ids and missing match', () => {
+  assert.throws(
+    () => validateFixtureFile({ fixtures: [{ id: '  ', match: { prompt: 'a' }, response: { text: 'a' } }] }),
+    /needs a non-empty id/,
+  );
+  assert.throws(
+    () => validateFixtureFile({ fixtures: [{ id: 'no-match', response: { text: 'a' } }] }),
+    /needs a match object/,
+  );
+});
+
 test('loadFixtureFile reads JSON from disk', () => {
   const dir = mkdtempSync(join(tmpdir(), 'stubllm-'));
   const path = join(dir, 'fixtures.json');
